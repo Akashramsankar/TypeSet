@@ -1,0 +1,128 @@
+/* Typeset on the workshop kit: its two colours, then the press, the blocks and
+   the tray. Loaded after css/workshop.css, which carries everything shared. */
+
+:root{
+  --game:#FFC83D; --game-tint:#FFF0C2;
+  --slot:#F3ECDD; --slot-edge:rgba(23,20,15,.16);
+  --iron:#17140F; --iron-edge:#17140F; --iron-hatch:#3B362E;
+  --block:#FFFDF8; --block-edge:#17140F; --block-face:rgba(255,255,255,0);
+  --inked:var(--game); --inked-ink:#17140F;
+  --given:#8A5A00; --given-bg:#FFF6DA;
+  --grid-bg:transparent;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --slot:#2A2722; --slot-edge:rgba(237,230,216,.16);
+    --iron:#0B0A08; --iron-edge:#EDE6D8; --iron-hatch:#2A2722;
+    --block:#22201B; --block-edge:#CFC7B8; --block-face:rgba(255,255,255,0);
+    --inked:var(--game); --inked-ink:#17140F;
+    --given:#FFC83D; --given-bg:#2A2414;
+    --grid-bg:transparent;
+  }
+}
+:root[data-theme="dark"]{
+  --slot:#2A2722; --slot-edge:rgba(237,230,216,.16);
+  --iron:#0B0A08; --iron-edge:#EDE6D8; --iron-hatch:#2A2722;
+  --block:#22201B; --block-edge:#CFC7B8; --block-face:rgba(255,255,255,0);
+  --inked:var(--game); --inked-ink:#17140F;
+  --given:#FFC83D; --given-bg:#2A2414;
+  --grid-bg:transparent;
+}
+
+.stats{grid-template-columns:repeat(3,1fr);}
+.stat.words .v{color:var(--ink);}
+.stat.ink .v i .lvl{fill:var(--game);}
+.stat.ink .v i .rim{stroke:var(--ink-faint);}
+.stat.ink .v i.full .rim, .stat.ink .v i.filling .rim{stroke:var(--ink);}
+button.stat.ink.on{background:var(--game-tint); border-color:var(--rule);}
+header .k-timer #clock.over{color:var(--ink-muted);}
+
+/* Today teaser: the shape of today's press */
+.ts-mini{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; width:118px; flex:none;}
+.ts-mini i{aspect-ratio:1; border-radius:5px; background:var(--slot); border:1.5px solid var(--slot-edge);}
+.ts-mini i.fe{background:repeating-linear-gradient(135deg,var(--iron) 0 2px,var(--iron-hatch) 2px 5px); border-color:var(--iron-edge);}
+
+/* Weekly special card on the Today page (filled in by weeklyCardHTML) */
+#readyWeekly .wc-mark{flex:0 0 40px; width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+  border:2px solid var(--k-ink); border-radius:10px; background:var(--game); color:var(--on-game);}
+#readyWeekly .wc-mark svg{stroke-width:2.1;}
+#readyWeekly .wc-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;}
+#readyWeekly .wc-title{font-family:var(--font-display); font-weight:800; font-size:1rem; display:flex; align-items:center; gap:8px;}
+#readyWeekly .wc-desc{font-size:.82rem; color:var(--ink-muted); line-height:1.3;}
+#readyWeekly .wc-arrow{width:20px; height:20px; stroke-width:2.4;}
+.wc-tag{font-family:var(--font-label); border:1.5px solid var(--rule); color:var(--ink); background:var(--card); letter-spacing:.06em;}
+.wc-tag.new{background:var(--game); color:var(--on-game); border-color:var(--k-ink);}
+.wc-tag.done{border-color:var(--rule); color:var(--ink);}
+.wc-tag.started{border-color:var(--rule); color:var(--ink);}
+.week-pips i{border:2px solid var(--rule);}
+.week-pips i.current{border-color:var(--rule); background:var(--game-tint);}
+.week-pips i.done{background:var(--game); border-color:var(--k-ink);}
+.week-pips i.proof{background:#F2603F; border-color:var(--k-ink);}
+.win button.week-card{background:var(--card); border:2px solid var(--rule); box-shadow:3px 3px 0 var(--shadow-c); color:var(--ink);}
+.win button.week-card:hover{background:var(--card); border-color:var(--rule);}
+.win button.week-card .wc-mark{background:var(--game); color:var(--on-game); border:2px solid var(--k-ink);}
+
+/* Weekly bar: the board header's back button already leads home */
+.week-back{display:none;}
+.week-label{color:var(--ink); font-family:var(--font-label);}
+
+/* The press */
+.stage{padding:10px 0;}
+#board{background:transparent;}
+.cell{background:var(--slot); border:2px solid var(--slot-edge); border-radius:10px; box-shadow:none;}
+.cell.iron{background:repeating-linear-gradient(135deg,var(--iron) 0 3px,var(--iron-hatch) 3px 7px)!important; border-color:var(--iron-edge); box-shadow:none!important;}
+.cell.iron::after{display:none;}
+.cell.drop-ok{background:var(--game-tint); box-shadow:inset 0 0 0 2px var(--rule);}
+:root[data-theme="dark"] .cell.drop-ok{background:var(--accent-soft);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cell.drop-ok{background:var(--accent-soft);} }
+.cell.drop-bad{background:color-mix(in srgb, #F2603F 25%, transparent); box-shadow:inset 0 0 0 2px #F2603F;}
+.cell.stamped{background:var(--given-bg); border:2px dashed var(--given); outline:none; color:var(--given);}
+.cell.stamped span{-webkit-text-stroke:0; color:var(--given); opacity:.9;}
+#board.inking .cell:not(.iron):not(.stamped){box-shadow:inset 0 0 0 3px var(--game); animation:none;}
+
+/* Blocks: paper slabs with ink outlines and a hard drop */
+.block{filter:drop-shadow(0 2px 0 var(--shadow-c));}
+:root[data-theme="dark"] .block{filter:drop-shadow(0 2px 0 #000);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .block{filter:drop-shadow(0 2px 0 #000);} }
+.block.armed{filter:drop-shadow(0 5px 0 var(--shadow-c));}
+.block.lifted{filter:none;}
+.bcell{font-family:var(--font-display); font-weight:800; background:var(--block); border-color:var(--block-edge); box-shadow:none; color:var(--ink);}
+.bcell.jr::after, .bcell.jd::before{background:color-mix(in srgb, var(--block-edge) 35%, transparent);}
+.ghost .bcell{border-color:var(--block-edge); background:var(--block); box-shadow:0 6px 0 var(--shadow-c);}
+.ghost .bcell.clash, .block.bounce .bcell{background:#F2603F; border-color:var(--k-ink); color:var(--k-ink);}
+.block.inked .bcell{background:var(--inked); border-color:var(--k-ink); color:var(--inked-ink); box-shadow:none;}
+.block.revealed .bcell{border:2px dashed var(--ink-faint); color:var(--ink-muted); background:transparent;}
+#press{background:repeating-linear-gradient(90deg,var(--k-ink) 0 14px,#2A2620 14px 16px); box-shadow:0 10px 0 rgba(0,0,0,.25);}
+#press::after{color:var(--game); font-family:var(--font-display); opacity:.8;}
+
+/* Tray + submit */
+.tray-card{padding:12px 14px;}
+.tray-count{font-family:var(--font-label); font-weight:700; font-size:.68rem; letter-spacing:.06em; color:var(--ink-muted);}
+.submit-row{margin-top:2px;}
+button.submit{height:54px; border:2.5px solid var(--k-ink); border-radius:999px; background:var(--game); color:var(--on-game);
+  font-family:var(--font-display); font-weight:800; font-size:1.1rem; box-shadow:4px 4px 0 var(--k-ink);
+  transition:transform .08s ease, box-shadow .08s ease, opacity .15s;}
+button.submit:hover:not(:disabled){background:var(--game)!important;}
+button.submit:active:not(:disabled){transform:translate(4px,4px); box-shadow:none;}
+:root[data-theme="dark"] button.submit{box-shadow:4px 4px 0 #000;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) button.submit{box-shadow:4px 4px 0 #000;} }
+.hint-banner{border:2px solid var(--rule); border-radius:12px; background:var(--card); color:var(--ink); font-weight:600;}
+.hint .ac, .hint .gd{color:var(--ink); font-weight:800;}
+
+/* Result: the medal as a sticker */
+.win .medal{width:88px; height:88px; margin:6px auto 10px; display:flex; align-items:center; justify-content:center;
+  border:2.5px solid var(--k-ink); border-radius:50%; background:var(--game); box-shadow:3px 3px 0 var(--k-ink);
+  transform:rotate(-8deg); font-size:2.6rem;}
+.win .phrase{color:var(--ink); font-family:var(--font-display); font-weight:800;}
+.win .bonus span{border:2px solid var(--rule); font-family:var(--font-label); font-weight:700; color:var(--ink); background:var(--card);}
+.win .bonus span.got{background:var(--game-tint); color:var(--k-ink); border-color:var(--rule);}
+.win .bonus span.lost{background:var(--card); color:#C2410C; border-color:#C2410C;}
+.winstats .sdist .gd{border:2px solid var(--rule); border-radius:999px; padding:3px 10px; font-weight:700;}
+.winstats .sdist .gd.cur{background:var(--game); color:var(--on-game); border-color:var(--k-ink);}
+.week-pages div{background:var(--card); border:2px solid var(--rule);}
+.week-pages .pn{color:var(--ink);}
+.game-card.featured{border-color:var(--rule)!important;}
+.stats button.stat.ink{border:0; border-left:2px solid var(--rule); border-radius:0; margin:0; padding:0;}
+.stats button.stat.ink.on{background:var(--game-tint);}
+:root[data-theme="dark"] .stats button.stat.ink.on{background:var(--accent-soft);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stats button.stat.ink.on{background:var(--accent-soft);} }
