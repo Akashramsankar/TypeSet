@@ -126,3 +126,8 @@ button.submit:active:not(:disabled){transform:translate(4px,4px); box-shadow:non
 .stats button.stat.ink.on{background:var(--game-tint);}
 :root[data-theme="dark"] .stats button.stat.ink.on{background:var(--accent-soft);}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stats button.stat.ink.on{background:var(--accent-soft);} }
+
+/* Scoring ledger and weekly rules: the kit's 2px rules instead of hairlines */
+.ledger div{border-bottom:2px solid var(--rule-faint);}
+.ledger div:last-child{border-bottom:none;}
+.week-rules{border-top:2px solid var(--rule);}
