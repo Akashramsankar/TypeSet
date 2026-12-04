@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeset · Board</title>
+<script src="dc-shim.js" defer></script><style>html{background:#d9d4cb}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#17140F}a:hover{color:#000}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.card{background:#FFFDF8;border:2.5px solid #17140F;border-radius:18px;box-shadow:5px 5px 0 #17140F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:54px;padding:0 24px;border:2.5px solid #17140F;border-radius:999px;background:#FFFDF8;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:#17140F;box-shadow:4px 4px 0 #17140F;cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #17140F}
+.btn.sm{height:46px;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 #17140F}
+.btn.sm:active{transform:translate(3px,3px);box-shadow:0 0 0 #17140F}
+.ib{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:2px solid #17140F;border-radius:12px;background:#FFFDF8;color:#17140F;box-shadow:2px 2px 0 #17140F;cursor:pointer;text-decoration:none}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat b{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.c{width:54px;height:54px;box-sizing:border-box;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+.c.slot{background:#F3ECDD;border:2px solid rgba(23,20,15,.16)}
+.c.bar{border:2px solid #17140F;background:repeating-linear-gradient(135deg,#17140F 0 3px,#3B362E 3px 7px)}
+.c.given{border:2px dashed #8A5A00;background:#FFF6DA;color:#8A5A00}
+.c.set{border:2px solid #17140F;background:#FFFDF8;box-shadow:0 2px 0 #17140F}
+.blk{display:grid;gap:4px}
+.tc{width:30px;height:30px;box-sizing:border-box;border:2px solid #17140F;border-radius:7px;background:#FFFDF8;box-shadow:0 2px 0 #17140F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.tc.no{visibility:hidden}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 12px 16px 20px; background: {{ground}}; font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #17140F; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a class="ib" href="TypesetHome.html" aria-label="Back to today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Typeset</span>
+      <span class="mono" style="color: #4A453D; white-space: nowrap">#81</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 2px solid #17140F; border-radius: 999px; background: #FFFDF8; font-weight: 800; font-variant-numeric: tabular-nums">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        1:42
+      </span>
+      <button class="ib" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></button>
+    </div>
+  </header>
+
+  <div class="card" style="box-shadow: 3px 3px 0 #17140F; border-radius: 14px; padding: 10px 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <div class="stat"><b>3<span style="font-size: 15px; color: #5B554B">/12</span></b><span class="mono" style="font-size: 10px">Words set</span></div>
+    <div class="stat" style="border-left: 2px solid #17140F; border-right: 2px solid #17140F">
+      <b style="display: flex; gap: 3px; padding: 3px 0" aria-label="2 of 3 ink drops">
+        <svg width="20" height="22" viewBox="0 0 24 24" fill="{{accent}}" stroke="#17140F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>
+        <svg width="20" height="22" viewBox="0 0 24 24" fill="{{accent}}" stroke="#17140F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>
+        <svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="2" stroke-dasharray="3 2.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>
+      </b>
+      <span class="mono" style="font-size: 10px">Ink</span>
+    </div>
+    <div class="stat"><b>1</b><span class="mono" style="font-size: 10px">Bounces</span></div>
+  </div>
+
+  <div style="align-self: center; padding: 12px; background: #FFFDF8; border: 2.5px solid #17140F; border-radius: 18px; box-shadow: 5px 5px 0 #17140F">
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" role="grid" aria-label="Press, 5 by 5">
+      <sc-for list="{{ cells }}" as="c" hint-placeholder-count="25"><span class="{{ c.cls }}">{{ c.ch }}</span></sc-for>
+    </div>
+  </div>
+
+  <section style="padding: 12px 14px 14px; background: #FFFDF8; border: 2px solid #17140F; border-radius: 14px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between"><span class="mono">Type tray</span><span class="mono" style="color: #4A453D">4 blocks left</span></div>
+    <div style="display: flex; gap: 14px; align-items: flex-start; justify-content: center">
+      <div class="blk" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><span class="tc">D</span><span class="tc">R</span><span class="tc">Y</span><span class="tc">N</span><span class="tc">O</span><span class="tc">B</span></div>
+      <div class="blk" style="grid-template-columns: repeat(2, minmax(0, 1fr)); transform: translate(-2px,-3px); filter: drop-shadow(3px 3px 0 #17140F)"><span class="tc no"></span><span class="tc" style="background: {{accent}}">Y</span><span class="tc" style="background: {{accent}}">X</span><span class="tc" style="background: {{accent}}">T</span></div>
+      <div class="blk" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><span class="tc">E</span><span class="tc">R</span><span class="tc">L</span><span class="tc no"></span></div>
+      <div class="blk" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><span class="tc">S</span><span class="tc">H</span></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Ink</button>
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L4 11l5 5"/><path d="M4 11h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>Reset</button>
+  </div>
+  <a class="btn" href="TypesetWin.html" style="background: {{accent}}; width: 100%">Submit page</a>
+  <p style="margin: 0; font-size: 13px; line-height: 1.4; text-align: center; color: #4A453D">Hold and drag a block into the press. Tap to rotate it. Every row and column must read as a word.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFC83D","options":["#FFC83D","#FFB020","#FFD966"]},"ground":{"editor":"color","default":"#FFF0C2","options":["#FFF0C2","#FFF7DF","#F6F2EA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bars = [0, 12];
+    const given = { 7: 'N', 21: 'H' };
+    const set = { 3: 'A', 4: 'N', 8: 'S', 9: 'I', 15: 'M', 16: 'A', 17: 'S' };
+    const cells = Array.from({ length: 25 }, (_, i) => {
+      if (bars.includes(i)) return { cls: 'c bar', ch: '' };
+      if (given[i]) return { cls: 'c given', ch: given[i] };
+      if (set[i]) return { cls: 'c set', ch: set[i] };
+      return { cls: 'c slot', ch: '' };
+    });
+    return { accent: this.props.accent ?? '#FFC83D', ground: this.props.ground ?? '#FFF0C2', cells };
+  }
+}
+</script>
+</body>
+</html>

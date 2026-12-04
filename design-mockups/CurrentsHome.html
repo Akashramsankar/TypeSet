@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Currents · Today</title>
+<script src="dc-shim.js" defer></script><style>html{background:#d9d4cb}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#17140F}a:hover{color:#000}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.card{background:#FFFDF8;border:2.5px solid #17140F;border-radius:18px;box-shadow:5px 5px 0 #17140F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:54px;padding:0 24px;border:2.5px solid #17140F;border-radius:999px;background:#FFFDF8;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:#17140F;box-shadow:4px 4px 0 #17140F;cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #17140F}
+.ib{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:2px solid #17140F;border-radius:12px;background:#FFFDF8;color:#17140F;box-shadow:2px 2px 0 #17140F;cursor:pointer;text-decoration:none}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 9px;background:#FFFDF8;border:2px solid #17140F;border-radius:12px;box-shadow:2px 2px 0 #17140F}
+.dot{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:2px solid #17140F;display:flex;align-items:center;justify-content:center}
+.game{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#17140F;font-size:12px;font-weight:700}
+.gm{width:46px;height:46px;box-sizing:border-box;border:2px solid #17140F;border-radius:12px;box-shadow:2px 2px 0 #17140F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.slot{width:21px;height:30px;box-sizing:border-box;border-bottom:3px solid #17140F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 14px 20px 24px; background: {{ground}}; font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #17140F; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 38px; height: 38px; box-sizing: border-box; border: 2.5px solid #17140F; border-radius: 10px; background: {{accent}}; box-shadow: 2px 2px 0 #17140F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px" aria-hidden="true">C</span>
+      <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Currents</span>
+    </div>
+    <nav style="display: flex; gap: 8px">
+      <button class="ib" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></button>
+      <button class="ib" aria-label="Stats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
+      <button class="ib" aria-label="Switch theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </nav>
+  </header>
+
+  <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span class="mono" style="padding: 5px 9px; border: 2px solid #17140F; border-radius: 999px">#173 · Thu 3 Dec</span>
+      <span style="font-size: 14px; font-weight: 700"><span style="letter-spacing: 1px" aria-hidden="true">★★★★☆</span> Hard</span>
+    </div>
+    <h1 style="margin: 0; font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.02em">Today's clue</h1>
+    <p style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Colourful explosions that light up the night sky.</p>
+    <div style="display: flex; align-items: flex-end; gap: 5px" aria-label="Answer: 4 and 5 letters">
+      <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span style="width: 14px"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+      <span style="margin-left: 8px; font-weight: 700; white-space: nowrap">(4, 5)</span>
+    </div>
+    <span style="font-size: 15px">Par 8 · swipe a 4×4 circuit until the answer connects</span>
+    <a class="btn" href="CurrentsBoard.html" style="background: {{accent}}; width: 100%">Play</a>
+  </section>
+
+  <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFDF8; border: 2px solid #17140F; border-radius: 14px; box-shadow: 3px 3px 0 #17140F; text-decoration: none; color: #17140F">
+    <span style="width: 40px; height: 40px; box-sizing: border-box; border: 2px solid #17140F; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg></span>
+    <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+      <span style="font-weight: 800; font-size: 16px">From the maker</span>
+      <span style="font-size: 13px; color: #4A453D">Two clues for every answer: the word half of Currents</span>
+    </span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border: 2px solid #17140F; border-radius: 999px; background: {{accent}}; font-weight: 800; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5.5 1 1 1.5 2 1.5 3 1-1.5 1.5-4.5 1.5-7.5z"/></svg>
+        4-day streak
+      </span>
+      <a href="#" style="font-weight: 800; font-size: 14px">Archive</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+      <div class="day" style="background: {{accent}}"><span class="mono" style="font-size: 10px">Today</span><span class="dot" style="background: #FFFDF8; border-style: dashed"></span><span style="font-size: 12px; font-weight: 800">Play</span></div>
+      <div class="day"><span class="mono" style="font-size: 10px">Wed</span><span class="dot" style="background: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 12px; font-weight: 700">Birdie</span></div>
+      <div class="day"><span class="mono" style="font-size: 10px">Tue</span><span class="dot" style="background: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 12px; font-weight: 700">Par</span></div>
+      <div class="day"><span class="mono" style="font-size: 10px">Mon</span><span class="dot" style="background: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 12px; font-weight: 700">Eagle</span></div>
+      <div class="day"><span class="mono" style="font-size: 10px">Sun</span><span class="dot" style="background: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 12px; font-weight: 700">Par</span></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+    <span class="mono" style="color: #4A453D">More from the workshop</span>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+      <a class="game" href="TypesetHome.html"><span class="gm" style="background: #FFC83D">T</span>Typeset</a>
+      <a class="game" href="TumblerHome.html"><span class="gm" style="background: #FF7AB6">T</span>Tumbler</a>
+      <a class="game" href="CascadeHome.html"><span class="gm" style="background: #2EC4B6">C</span>Cascade</a>
+      <a class="game" href="FulcrumHome.html"><span class="gm" style="background: #B8E04A">F</span>Fulcrum</a>
+      <a class="game" href="PathwordHome.html"><span class="gm" style="background: #A78BFA">P</span>Pathword</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6E9BFF","options":["#6E9BFF","#4D7CFF","#8FB2FF"]},"ground":{"editor":"color","default":"#DDE7FF","options":["#DDE7FF","#EEF3FF","#F6F2EA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#6E9BFF', ground: this.props.ground ?? '#DDE7FF' };
+  }
+}
+</script>
+</body>
+</html>

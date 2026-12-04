@@ -31,10 +31,6 @@
 
 .stats{grid-template-columns:repeat(3,1fr);}
 .stat.words .v{color:var(--ink);}
-.stat.ink .v i .lvl{fill:var(--game);}
-.stat.ink .v i .rim{stroke:var(--ink-faint);}
-.stat.ink .v i.full .rim, .stat.ink .v i.filling .rim{stroke:var(--ink);}
-button.stat.ink.on{background:var(--game-tint); border-color:var(--rule);}
 header .k-timer #clock.over{color:var(--ink-muted);}
 
 /* Today teaser: the shape of today's press */
@@ -76,9 +72,6 @@ header .k-timer #clock.over{color:var(--ink-muted);}
 :root[data-theme="dark"] .cell.drop-ok{background:var(--accent-soft);}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cell.drop-ok{background:var(--accent-soft);} }
 .cell.drop-bad{background:color-mix(in srgb, #F2603F 25%, transparent); box-shadow:inset 0 0 0 2px #F2603F;}
-.cell.stamped{background:var(--given-bg); border:2px dashed var(--given); outline:none; color:var(--given);}
-.cell.stamped span{-webkit-text-stroke:0; color:var(--given); opacity:.9;}
-#board.inking .cell:not(.iron):not(.stamped){box-shadow:inset 0 0 0 3px var(--game); animation:none;}
 
 /* Blocks: paper slabs with ink outlines and a hard drop */
 .block{filter:drop-shadow(0 2px 0 var(--shadow-c));}
@@ -107,6 +100,11 @@ button.submit:active:not(:disabled){transform:translate(4px,4px); box-shadow:non
 :root[data-theme="dark"] button.submit{box-shadow:4px 4px 0 #000;}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) button.submit{box-shadow:4px 4px 0 #000;} }
 .hint-banner{border:2px solid var(--rule); border-radius:12px; background:var(--card); color:var(--ink); font-weight:600;}
+#inkBanner{background:var(--game); color:var(--on-game); border:2.5px solid var(--k-ink); box-shadow:3px 3px 0 var(--k-ink);}
+#inkBanner.show{margin-bottom:14px;}
+#inkBanner .banner-x:hover{background:rgba(23,20,15,.1);}
+:root[data-theme="dark"] #inkBanner{box-shadow:3px 3px 0 #000;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #inkBanner{box-shadow:3px 3px 0 #000;} }
 .hint .ac, .hint .gd{color:var(--ink); font-weight:800;}
 
 /* Result: the medal as a sticker */
@@ -122,12 +120,43 @@ button.submit:active:not(:disabled){transform:translate(4px,4px); box-shadow:non
 .week-pages div{background:var(--card); border:2px solid var(--rule);}
 .week-pages .pn{color:var(--ink);}
 .game-card.featured{border-color:var(--rule)!important;}
-.stats button.stat.ink{border:0; border-left:2px solid var(--rule); border-radius:0; margin:0; padding:0;}
-.stats button.stat.ink.on{background:var(--game-tint);}
-:root[data-theme="dark"] .stats button.stat.ink.on{background:var(--accent-soft);}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stats button.stat.ink.on{background:var(--accent-soft);} }
 
 /* Scoring ledger and weekly rules: the kit's 2px rules instead of hairlines */
 .ledger div{border-bottom:2px solid var(--rule-faint);}
 .ledger div:last-child{border-bottom:none;}
 .week-rules{border-top:2px solid var(--rule);}
+
+/* Ink, drawn like the mockup. A drop is the game colour inside a 2px ink
+   outline. An empty drop is a dashed outline, and the refilling one shows its
+   level rising, with an ink line at the surface. */
+.stats button.stat.ink{border:0; border-left:2px solid var(--rule); border-radius:0; margin:0; padding:0; background:transparent;}
+.stats button.stat.ink:hover:not(:disabled){background:transparent;}
+.stat.ink .v{gap:4px;}
+.stat.ink .v i{width:22px; height:24px;}
+.stat.ink .v i .lvl{fill:var(--game);}
+.stat.ink .v i .rim{stroke:var(--ink-faint); stroke-width:2; stroke-dasharray:3.2 2.6; stroke-opacity:1;}
+.stat.ink .v i.filling .rim{stroke:var(--ink); stroke-opacity:1;}
+.stat.ink .v i.full .rim, .stat.ink .v i.soon .rim{stroke:var(--ink); stroke-dasharray:none;}
+.stat.ink .v i .sheen{fill:var(--ink);}
+.stat.ink .v i.filling .sheen{opacity:.85; animation:none;}
+/* Ink mode on: the label becomes a game-colour sticker. No tinted box. */
+.stat.ink .l{border:2px solid transparent; border-radius:999px; padding:0 7px; margin-top:-2px;
+  transition:background .12s ease, border-color .12s ease;}
+.stats button.stat.ink.on{background:transparent;}
+.stats button.stat.ink.on .l{background:var(--game); color:var(--on-game); border-color:var(--k-ink);}
+
+/* Ink mode on the board: every open cell turns into a dashed tap target, and
+   the cell under the finger fills in. */
+#board.inking .cell:not(.iron):not(.stamped){border:2px dashed var(--rule); box-shadow:none; animation:none;}
+#board.inking .cell:not(.iron):not(.stamped):hover{background:var(--game);}
+
+/* A stamped letter is drawn like a given: a dashed gold slot that still wants
+   a block on top. A wrong block flares it in the kit's clash red. */
+.cell.stamped{background:var(--given-bg); border:2px dashed var(--given); outline:none; color:var(--given);}
+.cell.stamped span{-webkit-text-stroke:0; color:var(--given); opacity:1; font-weight:800;}
+.cell.stamped.deny{background:color-mix(in srgb, #F2603F 25%, var(--given-bg)); border-style:solid; border-color:#F2603F; outline:none;}
+
+/* How to play: the same slot and drop as on the board */
+.facts .k.st, .stamp-demo{background:var(--given-bg); border:2px dashed var(--given); outline:none; border-radius:8px; color:var(--given);}
+.facts .k.st span{-webkit-text-stroke:0; color:var(--given); opacity:1; font-weight:800;}
+.facts .k:not(.st) svg{fill:var(--game); stroke:var(--k-ink); stroke-width:2;}

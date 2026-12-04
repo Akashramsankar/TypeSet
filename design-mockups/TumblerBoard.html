@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tumbler · Board</title>
+<script src="dc-shim.js" defer></script><style>html{background:#d9d4cb}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#17140F}a:hover{color:#000}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.card{background:#FFFDF8;border:2.5px solid #17140F;border-radius:18px;box-shadow:5px 5px 0 #17140F}
+.ib{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:2px solid #17140F;border-radius:12px;background:#FFFDF8;color:#17140F;box-shadow:2px 2px 0 #17140F;cursor:pointer;text-decoration:none}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat b{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.d{width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:2.5px solid #17140F;background:#FFFDF8;box-shadow:0 2px 0 #17140F;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.d b{font-size:24px;font-weight:800}
+.d i{font-style:normal;font-size:11px;font-weight:800;margin-top:2px}
+.d.lock{background:#3DBE74}
+.d.close{background:#FFC83D}
+.d.far{background:#F2603F}
+.d.empty{border:2px dashed rgba(23,20,15,.3);background:transparent;box-shadow:none}
+.d.cur{border-width:3px}
+.k{height:46px;min-width:32px;box-sizing:border-box;padding:0;border:2px solid #17140F;border-radius:8px;background:#FFFDF8;box-shadow:0 2px 0 #17140F;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;color:#17140F;cursor:pointer}
+.k:active{transform:translateY(2px);box-shadow:none}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.lg span{width:14px;height:14px;border-radius:50%;border:2px solid #17140F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 12px 16px 20px; background: {{ground}}; font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #17140F; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a class="ib" href="TumblerHome.html" aria-label="Back to today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Tumbler</span>
+      <span class="mono" style="color: #4A453D">No. 373</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 2px solid #17140F; border-radius: 999px; background: #FFFDF8; font-weight: 800; font-variant-numeric: tabular-nums">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        2:18
+      </span>
+      <button class="ib" aria-label="Crew"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="card" style="box-shadow: 3px 3px 0 #17140F; border-radius: 14px; padding: 10px 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <div class="stat"><b>4<span style="font-size: 15px; color: #5B554B">/6</span></b><span class="mono" style="font-size: 10px">Try</span></div>
+    <div class="stat" style="border-left: 2px solid #17140F; border-right: 2px solid #17140F"><b>3<span style="font-size: 15px; color: #5B554B">/4</span></b><span class="mono" style="font-size: 10px">Locked</span></div>
+    <div class="stat"><b>$1,000</b><span class="mono" style="font-size: 10px">Intel</span></div>
+  </div>
+
+  <div style="align-self: center; display: flex; flex-direction: column; gap: 8px" aria-label="Guesses">
+    <sc-for list="{{ rows }}" as="row" hint-placeholder-count="6">
+      <div style="{{ row.style }}">
+        <sc-for list="{{ row.dials }}" as="d" hint-placeholder-count="4"><span class="{{ d.cls }}"><b>{{ d.ch }}</b><sc-if value="{{ d.mark }}" hint-placeholder-val="{{ false }}"><i>{{ d.mark }}</i></sc-if></span></sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; justify-content: center; gap: 14px">
+    <span class="lg"><span style="background: #F2603F"></span>▲▲ Far 10+</span>
+    <span class="lg"><span style="background: #FFC83D"></span>▲ Close 1–9</span>
+    <span class="lg"><span style="background: #3DBE74"></span>Locked</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px" aria-label="Keyboard">
+    <div style="display: flex; gap: 4px; justify-content: center"><sc-for list="{{ k1 }}" as="k" hint-placeholder-count="10"><button class="k">{{ k }}</button></sc-for></div>
+    <div style="display: flex; gap: 4px; justify-content: center"><sc-for list="{{ k2 }}" as="k" hint-placeholder-count="9"><button class="k">{{ k }}</button></sc-for></div>
+    <div style="display: flex; gap: 4px; justify-content: center">
+      <button class="k" style="min-width: 52px; font-size: 13px; background: {{accent}}">Enter</button>
+      <sc-for list="{{ k3 }}" as="k" hint-placeholder-count="7"><button class="k">{{ k }}</button></sc-for>
+      <button class="k" style="min-width: 52px" aria-label="Delete"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF7AB6","options":["#FF7AB6","#FF5C9E","#FF9CC8"]},"ground":{"editor":"color","default":"#FFE0EE","options":["#FFE0EE","#FFF0F6","#F6F2EA"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF7AB6';
+    const done = [
+      [['L', 'close', '▲'], ['A', 'close', '▲'], ['K', 'close', '▲'], ['E', 'far', '▲▲']],
+      [['M', 'lock', '✓'], ['O', 'close', '▼'], ['S', 'close', '▼'], ['S', 'close', '▲']],
+      [['M', 'lock', '✓'], ['I', 'lock', '✓'], ['N', 'lock', '✓'], ['E', 'far', '▲▲']]
+    ];
+    const plain = 'display: flex; gap: 12px; padding: 0 10px';
+    const rows = done.map((r) => ({ style: plain, dials: r.map(([ch, k, mark]) => ({ ch, mark, cls: 'd ' + k })) }));
+    rows.push({
+      style: 'display: flex; gap: 12px; padding: 6px 8px; border: 2.5px solid #17140F; border-radius: 999px; background: ' + accent + '; margin: 0 -2px',
+      dials: [{ ch: 'M', cls: 'd cur' }, { ch: 'I', cls: 'd cur' }, { ch: 'N', cls: 'd cur' }, { ch: '', cls: 'd cur' }]
+    });
+    for (let i = 0; i < 2; i++) rows.push({ style: plain, dials: [0, 1, 2, 3].map(() => ({ ch: '', cls: 'd empty' })) });
+    return {
+      accent,
+      ground: this.props.ground ?? '#FFE0EE',
+      rows,
+      k1: 'QWERTYUIOP'.split(''),
+      k2: 'ASDFGHJKL'.split(''),
+      k3: 'ZXCVBNM'.split('')
+    };
+  }
+}
+</script>
+</body>
+</html>

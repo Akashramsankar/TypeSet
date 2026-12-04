@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cascade · Dark mode</title>
+<script src="dc-shim.js" defer></script><style>html{background:#d9d4cb}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F4EEE2}a:hover{color:#fff}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.card{background:#22201B;border:2.5px solid #EDE6D8;border-radius:18px;box-shadow:5px 5px 0 #2EC4B6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;padding:0 24px;border:2.5px solid #EDE6D8;border-radius:999px;background:#22201B;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:#F4EEE2;cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease}
+.btn.sm{height:46px;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 #2EC4B6}
+.btn.sm:active{transform:translate(3px,3px);box-shadow:0 0 0 #2EC4B6}
+.ib{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:2px solid #EDE6D8;border-radius:12px;background:#22201B;color:#F4EEE2;box-shadow:2px 2px 0 #2EC4B6;cursor:pointer;text-decoration:none}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat b{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.c{position:relative;width:56px;height:56px;box-sizing:border-box;border:2px solid #CFC7B8;border-radius:11px;background:#22201B;box-shadow:0 2px 0 #000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:#F4EEE2}
+.c.v{background:#0F3B37;color:#8BEADF;border-color:#5ED6CB}
+.c.v::before{content:'';position:absolute;top:4px;left:50%;margin-left:-4px;border:4px solid transparent;border-bottom:5px solid #8BEADF;border-top:0}
+.c.pick{background:#2EC4B6;color:#17140F;border-color:#EDE6D8;transform:translateY(-2px);box-shadow:0 4px 0 #EDE6D8}
+.c.stone{background:repeating-linear-gradient(135deg,#3F3B34 0 3px,#55504A 3px 7px)}
+.c.wild{border-style:dashed;border-color:#FFC83D;background:#2A2414;color:#FFC83D}
+.c.wt{background:#EDE6D8;color:#17140F;border-color:#EDE6D8}
+.ch{width:24px;height:24px;box-sizing:border-box;border:1.5px solid #CFC7B8;border-radius:6px;background:#22201B;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ch.v{background:#0F3B37;color:#8BEADF;border-color:#5ED6CB}
+.wt-tile{width:34px;height:40px;box-sizing:border-box;border:2px solid #EDE6D8;border-radius:8px;background:#2EC4B6;color:#17140F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 12px 16px 20px; background: #14130F; font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #F4EEE2; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a class="ib" href="CascadeHome.html" aria-label="Back to today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Cascade</span>
+      <span class="mono" style="color: #B5AD9F">#38 · ★★</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 12px; border: 2px solid #EDE6D8; border-radius: 999px; background: #22201B; font-weight: 800; font-variant-numeric: tabular-nums">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        0:34
+      </span>
+      <button class="ib" aria-label="Switch theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="card" style="padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span class="mono">Your word</span>
+      <div style="display: flex; gap: 5px"><span class="wt-tile">R</span><span class="wt-tile">E</span><span class="wt-tile">D</span></div>
+    </div>
+    <span style="font-size: 13px; font-weight: 700; color: #B5AD9F; text-align: right">Let go to play it<br>1 move</span>
+  </section>
+
+  <div class="card" style="box-shadow: 3px 3px 0 #2EC4B6; border-radius: 14px; padding: 10px 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <div class="stat"><b>1</b><span class="mono" style="font-size: 10px">Moves</span></div>
+    <div class="stat" style="border-left: 2px solid #EDE6D8; border-right: 2px solid #EDE6D8"><b>5</b><span class="mono" style="font-size: 10px">Par</span></div>
+    <div class="stat"><b>0<span style="font-size: 15px; color: #B5AD9F">/3</span></b><span class="mono" style="font-size: 10px">Weights</span></div>
+  </div>
+
+  <div style="align-self: center; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: grid; grid-template-columns: repeat(5, 56px); gap: 6px" aria-label="Next tiles in each chute">
+      <sc-for list="{{ chutes }}" as="ch" hint-placeholder-count="5">
+        <div style="display: flex; gap: 4px; justify-content: center"><span class="{{ ch.a.cls }}">{{ ch.a.ch }}</span><span class="{{ ch.b.cls }}">{{ ch.b.ch }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, 56px); gap: 6px" aria-label="Board, 5 columns">
+      <sc-for list="{{ cells }}" as="c" hint-placeholder-count="30">
+        <span class="{{ c.cls }}">
+          <sc-if value="{{ c.isWeight }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Weight"><path d="M9 8a3 3 0 1 1 6 0"/><path d="M6.5 9h11l2.5 11h-16z"/></svg></sc-if>
+          {{ c.ch }}
+        </span>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, 56px); gap: 6px; text-align: center; font-size: 12px; font-weight: 800">
+      <span>▲1 ▼4</span><span></span><span>▲1 ▼4</span><span></span><span>▲1 ▼4</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Hint</button>
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L4 11l5 5"/><path d="M4 11h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+    <button class="btn sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>Reset</button>
+  </div>
+  <p style="margin: 0; font-size: 13px; line-height: 1.4; text-align: center; color: #B5AD9F">In dark mode the outlines turn paper-coloured and the hard shadows take the game's colour.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = ['DLHHA', 'ECERS', 'SRDES', 'LEC#B', 'RID?L', 'WEWAW'];
+    const picked = ['1,3', '2,3', '2,2'];
+    const V = 'AEIOU';
+    const cells = [];
+    rows.forEach((r, ri) => r.split('').forEach((ch, ci) => {
+      const key = ri + ',' + ci;
+      if (ch === 'W') cells.push({ cls: 'c wt', ch: '', isWeight: true });
+      else if (ch === '#') cells.push({ cls: 'c stone', ch: '' });
+      else if (ch === '?') cells.push({ cls: 'c wild', ch: '?' });
+      else if (picked.includes(key)) cells.push({ cls: 'c pick', ch });
+      else cells.push({ cls: V.includes(ch) ? 'c v' : 'c', ch });
+    }));
+    const mk = (ch) => ({ ch, cls: V.includes(ch) ? 'ch v' : 'ch' });
+    const chutes = ['EO', 'SN', 'ER', 'DV', 'EM'].map((p) => ({ a: mk(p[0]), b: mk(p[1]) }));
+    return { cells, chutes };
+  }
+}
+</script>
+</body>
+</html>
