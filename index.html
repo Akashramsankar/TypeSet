@@ -4015,7 +4015,11 @@ function scoreFor(){
 function medalFor(){ if(proof) return 0; const r=scoreFor()/maxScore(); return (r>=.85&&inkUsed===0)?3:r>=.65?2:1; }
 function winGame(){
   won=true; pauseClock(); renderTime(); setInking(false);
-  if(!tutorialMode && !weeklyMode && activeDay===dayNumber()) recordWin(medalFor());
+  if(!tutorialMode && !weeklyMode && activeDay===dayNumber()){
+    const m=medalFor();
+    recordWin(m);
+    if(window.WorkshopGames) WorkshopGames.record("typeset",{medal:m, label:["Proof","Bronze","Silver","Gold"][m]});
+  }
   saveState(); updateControls();
   animateWin();
 }
